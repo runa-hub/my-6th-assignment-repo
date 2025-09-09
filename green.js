@@ -10,43 +10,7 @@ const cardDetailsModal = document.getElementById("cardDetailsModal");
 const alltreesContainer = document.getElementById("alltreesContainer");
 
 let addToCart = [];
-const loadingAllTrees = () => {
-  const url = "https://openapi.programming-hero.com/api/plants";
-  fetch(url)
-    .then((res) => res.json())
-    .then((data) => {
-      const plants = data.plants;
-      console.log(plants);
-      displayTrees(plants);
-    });
-};
 
-const displayTrees = (plants) => {
-  const alltreesContainer = document.getElementById("alltreesContainer");
-  alltreesContainer.innerHTML = ""; // Clear previous content
-
-  plants.forEach((plant) => {
-    alltreesContainer.innerHTML += `
-      <div class="border border-gray-200 shadow p-4 rounded-lg mb-4">
-        <img class="w-full h-48 md:h-56 object-cover" src="${plant.image}" alt="${plant.name}" />
-        <div>
-          <h1 onclick="openModal(${plant.id})" class="heading font-bold text-2xl mt-4 cursor-pointer">
-            ${plant.name}
-          </h1>                      
-          <p>${plant.description}</p>
-          <p>Category: ${plant.category}</p>
-          <div class="flex justify-between items-center mt-3">
-            <button class="btn bg-green-300 text-white rounded-lg">Fruit Tree</button>
-            <p class="price">Taka <span>${plant.price}</span></p>
-          </div>
-        </div>
-        <button class="btn bg-green-600 text-white rounded-lg w-full mt-4">
-          Add to Cart
-        </button>
-      </div>
-    `;
-  });
-};
 
 const loadingCategory = () => {
   const url = "https://openapi.programming-hero.com/api/categories";
