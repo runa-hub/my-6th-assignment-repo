@@ -81,7 +81,7 @@ const displaybyCategory = (categories) => {
 };
 
 const loadingCard = (id) => {
-  const url = `https://openapi.programming-hero.com/api/category/${id}`;
+  const url = id?`https://openapi.programming-hero.com/api/category/${id}`:"https://openapi.programming-hero.com/api/plants";
   // console.log(plants);
   fetch(url)
     .then((res) => res.json())
@@ -197,4 +197,4 @@ const diplayLoading = () => {
 };
 
 loadingCategory("1");
-// loadingAllTrees();
+loadingCard()
